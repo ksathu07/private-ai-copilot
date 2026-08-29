@@ -1,0 +1,97 @@
+# Default configuration for Private AI Copilot
+
+application:
+  name: "Private AI Copilot"
+  version: "1.0.0"
+  language: "en"
+
+ai:
+  llm_model: "qwen2.5:3b"
+  vision_model: "llava"
+  embedding_model: "nomic-embed-text"
+  ollama_base_url: "http://localhost:11434"
+  max_tokens: 2048
+  temperature: 0.7
+  timeout_seconds: 60
+  max_concurrent_requests: 3
+
+screen:
+  enabled: true
+  capture_interval: 1.0
+  change_threshold: 0.05
+  resize_max_width: 1280
+  resize_max_height: 720
+  jpeg_quality: 85
+  target_monitor: "primary"
+
+ocr:
+  engine: "tesseract"
+  language: "en"
+  confidence_threshold: 0.5
+
+audio:
+  system_audio_enabled: false
+  microphone_enabled: false
+  whisper_model_size: "base"
+  whisper_device: "auto"
+  whisper_compute_type: "auto"
+  sample_rate: 16000
+  channels: 1
+  vad_threshold: 0.5
+  max_recording_seconds: 300
+
+context:
+  window_seconds: 120
+  max_context_length: 4096
+  include_screenshots: true
+  include_transcripts: true
+
+answer:
+  mode: "manual"  # manual, suggest, auto
+  confidence_threshold: 0.7
+  max_answer_length: 1024
+
+privacy:
+  save_transcripts: false
+  save_screenshots: false
+  cloud_ai_enabled: false
+  capture_exclusion_enabled: true
+
+database:
+  path: "data/copilot.db"
+  backup_enabled: false
+
+ui:
+  theme: "dark"
+  opacity: 0.95
+  compact_width: 400
+  compact_height: 48
+  expanded_width: 600
+  expanded_height: 700
+  overlay_x: 100
+  overlay_y: 100
+  font_size: 14
+  show_status_indicator: true
+
+keyboard:
+  toggle_overlay: "Ctrl+Space"
+  expand_overlay: "Ctrl+Shift+Space"
+  ask_question: "Ctrl+Enter"
+  hide_overlay: "Escape"
+  toggle_auto_answer: "Ctrl+Shift+A"
+  capture_and_ask: "Ctrl+Shift+S"
+  toggle_microphone: "Ctrl+Shift+M"
+  toggle_system_audio: "Ctrl+Shift+L"
+
+performance:
+  gpu_enabled: true
+  max_memory_mb: 2048
+  background_threads: 4
+  event_queue_size: 100
+
+logging:
+  level: "INFO"
+  file: "logs/copilot.log"
+  max_size_mb: 10
+  backup_count: 5
+  console: true

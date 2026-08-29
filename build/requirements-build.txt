@@ -1,0 +1,12 @@
+# Build-time dependencies for Private AI Copilot
+# Install: pip install -r build/requirements-build.txt
+
+# Application dependencies (install first)
+-r ../requirements.txt
+
+# Build tools
+pyinstaller>=6.0
+pywin32>=306
+
+# Optional: for creating the installer
+# Download Inno Setup 6: https://jrsoftware.org/isinfo.php
